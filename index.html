@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaMart.in — Online Shopping India for Electronics, Ethnic Wear, Home &amp; Computers</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="nm-header-host"></div>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-badge">Great Indian Deals · Up to 50% Off</span>
+          <h1>Made for India, delivered fast across every PIN code.</h1>
+          <p>
+            Shop boAt audio, Jaipur handloom kurtas, Assam masala chai sets, laptops, and home essentials on NovaMart.in
+            with free delivery above &#8377;499.
+          </p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn btn-yellow">Shop Today's Deals</a>
+            <a href="signup.html" class="btn btn-dark">Create Free Account</a>
+          </div>
+        </div>
+        <div class="hero-img-wrap">
+          <img src="photos/hero-banner.jpg" alt="Featured NovaMart India electronics and lifestyle collection" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Amazon-style 4-column Category / Deal Quad Grid -->
+    <section class="home-section">
+      <div class="container">
+        <div class="quad-grid">
+          <article class="quad-card">
+            <h2>Top Deals in Audio</h2>
+            <img class="quad-thumb" src="photos/boat-rockerz-headphones.jpg" alt="boAt wireless headphones" />
+            <a href="products.html?cat=Electronics" class="quad-link">Shop Electronics &rarr;</a>
+          </article>
+          <article class="quad-card">
+            <h2>Jaipur Handloom &amp; Style</h2>
+            <img class="quad-thumb" src="photos/jaipur-handloom-cotton-kurta-set.jpg" alt="Jaipur handloom cotton kurta" />
+            <a href="products.html?cat=Fashion+%26+Ethnic" class="quad-link">Shop Fashion &amp; Ethnic &rarr;</a>
+          </article>
+          <article class="quad-card">
+            <h2>Chai &amp; Indian Kitchen</h2>
+            <img class="quad-thumb" src="photos/assam-chai-kettle.jpg" alt="Assam masala chai kettle" />
+            <a href="products.html?cat=Home+%26+Kitchen" class="quad-link">Browse Home &amp; Kitchen &rarr;</a>
+          </article>
+          <article class="quad-card">
+            <h2>Laptops &amp; Study Gear</h2>
+            <img class="quad-thumb" src="photos/aerobook-laptop.jpg" alt="AeroBook laptop" />
+            <a href="products.html?cat=Computers" class="quad-link">Explore Computers &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Deals Grid -->
+    <section class="home-section">
+      <div class="container">
+        <div class="section-card">
+          <div class="section-header">
+            <h2>Today's Featured Products</h2>
+            <a href="products.html" class="quad-link">See all products &rarr;</a>
+          </div>
+          <div class="product-grid" id="home-featured-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Sellers Grid -->
+    <section class="home-section">
+      <div class="container">
+        <div class="section-card">
+          <div class="section-header">
+            <h2>Most Popular Right Now</h2>
+            <a href="products.html?sort=rating" class="quad-link">Top rated catalog &rarr;</a>
+          </div>
+          <div class="product-grid" id="home-bestsellers-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="nm-footer-host"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/home.js"></script>
+</body>
+
+</html>

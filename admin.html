@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — NovaMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="nm-header-host"></div>
+
+  <main class="container page-wrap">
+    <!-- Admin ID & Password Gate (shown until authenticated as Admin) -->
+    <section id="admin-gate" class="auth-wrap" hidden>
+      <span class="hero-badge" style="background:var(--danger);color:#fff;">Admin Access Only</span>
+      <h1 style="margin:0.4rem 0 0.35rem;">Admin Verification</h1>
+      <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--ink-muted);">
+        Enter your Administrator ID and Password to unlock the NovaMart.in Admin Panel.
+      </p>
+
+      <div id="admin-gate-error" class="alert alert-error" hidden></div>
+
+      <form id="admin-gate-form" class="form-stack" autocomplete="off">
+        <label class="field">
+          <span>Admin ID</span>
+          <input type="text" id="admin-id-input" required placeholder="Enter Admin ID" />
+        </label>
+        <label class="field">
+          <span>Admin Password</span>
+          <input type="password" id="admin-pass-input" required placeholder="Enter Admin Password" />
+        </label>
+        <button type="submit" class="btn btn-yellow btn-full">Unlock Admin Dashboard</button>
+      </form>
+
+      <div style="margin-top:1.1rem;text-align:center;">
+        <a href="index.html" class="quad-link">&larr; Return to Storefront</a>
+      </div>
+    </section>
+
+    <!-- Shown ONLY after Admin ID & Password verification -->
+    <section id="admin-dashboard" hidden>
+      <div class="section-header">
+        <div>
+          <span class="hero-badge">Administrator Portal</span>
+          <h1 class="page-title" style="margin:0.25rem 0 0;">NovaMart Store Admin</h1>
+        </div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <a href="products.html" class="btn btn-sm">View Live Storefront</a>
+          <button type="button" class="btn btn-sm btn-danger" id="admin-lock-btn">Lock Admin Panel</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Revenue</div>
+          <div class="kpi-value" id="kpi-revenue">&#8377;0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Orders</div>
+          <div class="kpi-value" id="kpi-orders">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Catalog Products</div>
+          <div class="kpi-value" id="kpi-products">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Registered Users</div>
+          <div class="kpi-value" id="kpi-users">0</div>
+        </div>
+      </div>
+
+      <div class="admin-grid" style="margin-bottom:1.25rem;">
+        <!-- Add Product Form -->
+        <section class="panel">
+          <h2 style="margin-top:0;font-size:1.12rem;">Add New Product</h2>
+          <form id="admin-add-product-form" class="form-stack">
+            <label class="field">
+              <span>Product Name</span>
+              <input type="text" id="adm-name" required placeholder="e.g. Studio Condenser Mic" />
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <select id="adm-category">
+                <option value="Electronics">Electronics</option>
+                <option value="Computers">Computers</option>
+                <option value="Home & Kitchen">Home &amp; Kitchen</option>
+                <option value="Fashion & Ethnic">Fashion &amp; Ethnic</option>
+              </select>
+            </label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+              <label class="field">
+                <span>Sale Price (&#8377;)</span>
+                <input type="number" id="adm-price" step="1" min="1" required placeholder="1499" />
+              </label>
+              <label class="field">
+                <span>MRP (&#8377;)</span>
+                <input type="number" id="adm-mrp" step="1" min="1" placeholder="2499" />
+              </label>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+              <label class="field">
+                <span>Stock Qty</span>
+                <input type="number" id="adm-stock" min="1" value="25" required />
+              </label>
+              <label class="field">
+                <span>Badge Label</span>
+                <input type="text" id="adm-badge" placeholder="Made in India" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Product Photo (from photos/)</span>
+              <select id="adm-image"></select>
+            </label>
+            <label class="field">
+              <span>Or Custom Photo URL / Path (optional)</span>
+              <input type="text" id="adm-image-custom" placeholder="e.g. photos/new-item.jpg" />
+            </label>
+            <label class="field">
+              <span>Description</span>
+              <textarea id="adm-desc" rows="2" required placeholder="Short product highlight..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-yellow btn-full">Publish Product</button>
+          </form>
+        </section>
+
+        <!-- Product Inventory Table -->
+        <section class="panel">
+          <h2 style="margin-top:0;font-size:1.12rem;">Inventory Management</h2>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Orders Management -->
+      <section class="panel" style="margin-bottom:1.25rem;">
+        <h2 style="margin-top:0;font-size:1.12rem;">Customer Orders</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Location</th>
+                <th>Payment</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Registered Users -->
+      <section class="panel">
+        <h2 style="margin-top:0;font-size:1.12rem;">Registered Accounts</h2>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="nm-footer-host"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

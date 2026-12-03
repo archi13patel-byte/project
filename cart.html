@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart — NovaMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="nm-header-host"></div>
+
+  <main class="container page-wrap">
+    <h1 class="page-title">Shopping Cart</h1>
+
+    <div class="two-col-layout">
+      <section class="panel">
+        <div id="cart-location-bar"
+          style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;padding-bottom:0.85rem;border-bottom:1px solid var(--border);margin-bottom:0.5rem;">
+          <span style="font-size:0.88rem;">
+            Delivering in India to: <strong id="cart-loc-text">Mumbai, 400001</strong>
+          </span>
+          <button type="button" class="btn btn-sm" id="cart-change-loc-btn">Change PIN Code</button>
+        </div>
+
+        <div id="cart-items-list"></div>
+      </section>
+
+      <aside class="panel" id="cart-summary-panel">
+        <h2 style="margin-top:0;font-size:1.15rem;">Order Summary</h2>
+
+        <form id="cart-promo-form" style="display:flex;gap:0.45rem;margin-bottom:0.5rem;">
+          <input type="text" id="cart-promo-input" placeholder="Promo: SAVE10 or INDIA20"
+            style="flex:1;padding:0.45rem 0.65rem;border:1px solid var(--border);border-radius:4px;" />
+          <button type="submit" class="btn btn-sm">Apply</button>
+        </form>
+        <p id="cart-promo-msg" style="font-size:0.8rem;margin:0 0 0.85rem;min-height:1rem;"></p>
+
+        <div class="summary-lines">
+          <div>
+            <span>Items (<span id="sum-count">0</span>):</span>
+            <strong id="sum-subtotal">&#8377;0</strong>
+          </div>
+          <div id="sum-discount-row" hidden>
+            <span>Promo Discount:</span>
+            <strong style="color:var(--success);" id="sum-discount">-&#8377;0</strong>
+          </div>
+          <div>
+            <span>Delivery (&#8377;499+ Free):</span>
+            <strong id="sum-shipping">&#8377;0</strong>
+          </div>
+          <div class="summary-total">
+            <span>Order Total:</span>
+            <span id="sum-total">&#8377;0</span>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:0.5rem;">
+          <a href="payment.html" class="btn btn-yellow btn-full" id="proceed-payment-btn">Proceed to Payment</a>
+          <button type="button" class="btn btn-danger btn-full btn-sm" id="clear-bag-btn">Clear Cart</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="nm-footer-host"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+
+</html>

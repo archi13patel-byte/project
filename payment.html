@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment &amp; Checkout — NovaMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="nm-header-host"></div>
+
+  <main class="container page-wrap">
+    <h1 class="page-title">Checkout &amp; Payment</h1>
+
+    <div id="payment-empty-notice" class="panel" hidden style="text-align:center;padding:2.5rem;">
+      <h2>Your cart is empty</h2>
+      <p style="color:var(--ink-muted);">Add items to your cart before proceeding to payment.</p>
+      <a href="products.html" class="btn btn-yellow">Browse Products</a>
+    </div>
+
+    <div id="payment-main-grid" class="two-col-layout">
+      <section class="panel">
+        <div id="payment-error" class="alert alert-error" hidden></div>
+
+        <form id="payment-form" class="form-stack">
+          <h2 style="margin:0;font-size:1.15rem;">1. Delivery Address &amp; PIN Code (India)</h2>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.85rem;">
+            <label class="field">
+              <span>Full Name</span>
+              <input type="text" id="pay-name" required placeholder="Aarav Patel" />
+            </label>
+            <label class="field">
+              <span>Email for Receipt</span>
+              <input type="email" id="pay-email" required placeholder="aarav@example.in" />
+            </label>
+            <label class="field" style="grid-column:1 / -1;">
+              <span>House / Flat / Street Address</span>
+              <input type="text" id="pay-address" required placeholder="Flat 402, Linking Road, Bandra West" />
+            </label>
+            <label class="field">
+              <span>City (India)</span>
+              <input type="text" id="pay-city" required />
+            </label>
+            <label class="field">
+              <span>PIN Code (6 digits)</span>
+              <input type="text" id="pay-zip" required pattern="[0-9]{6}" maxlength="6" />
+            </label>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:0.4rem 0;" />
+
+          <h2 style="margin:0;font-size:1.15rem;">2. Payment Method</h2>
+          <div style="display:grid;gap:0.55rem;">
+            <label
+              style="display:flex;align-items:center;gap:0.55rem;padding:0.65rem;border:1px solid var(--border);border-radius:6px;cursor:pointer;">
+              <input type="radio" name="payMethod" value="Credit / Debit Card" checked />
+              <span><strong>Credit or Debit Card</strong> (Visa, Mastercard, RuPay)</span>
+            </label>
+            <label
+              style="display:flex;align-items:center;gap:0.55rem;padding:0.65rem;border:1px solid var(--border);border-radius:6px;cursor:pointer;">
+              <input type="radio" name="payMethod" value="UPI / Instant Pay" />
+              <span><strong>UPI / Instant Bank Pay</strong></span>
+            </label>
+            <label
+              style="display:flex;align-items:center;gap:0.55rem;padding:0.65rem;border:1px solid var(--border);border-radius:6px;cursor:pointer;">
+              <input type="radio" name="payMethod" value="Cash on Delivery" />
+              <span><strong>Cash on Delivery (COD)</strong></span>
+            </label>
+          </div>
+
+          <div id="card-fields-box" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:0.75rem;">
+            <label class="field">
+              <span>Card Number (Demo)</span>
+              <input type="text" id="pay-card" placeholder="4111 2222 3333 4444" maxlength="19" />
+            </label>
+            <label class="field">
+              <span>Expiry</span>
+              <input type="text" id="pay-exp" placeholder="09/29" maxlength="5" />
+            </label>
+            <label class="field">
+              <span>CVV</span>
+              <input type="password" id="pay-cvv" placeholder="123" maxlength="4" />
+            </label>
+          </div>
+
+          <div id="upi-fields-box" hidden>
+            <label class="field">
+              <span>UPI ID</span>
+              <input type="text" id="pay-upi" placeholder="username@upi" />
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-orange btn-full">Place Your Order &amp; Pay</button>
+        </form>
+      </section>
+
+      <aside class="panel">
+        <h2 style="margin-top:0;font-size:1.15rem;">Order Items</h2>
+        <div id="pay-items-preview" style="display:grid;gap:0.6rem;margin-bottom:1rem;font-size:0.86rem;"></div>
+        <div class="summary-lines">
+          <div>
+            <span>Subtotal:</span>
+            <strong id="pay-subtotal">&#8377;0</strong>
+          </div>
+          <div id="pay-discount-row" hidden>
+            <span>Discount:</span>
+            <strong style="color:var(--success);" id="pay-discount">-&#8377;0</strong>
+          </div>
+          <div>
+            <span>Delivery:</span>
+            <strong id="pay-shipping">&#8377;0</strong>
+          </div>
+          <div class="summary-total">
+            <span>Total Payable:</span>
+            <span id="pay-total">&#8377;0</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="payment-success-panel" class="panel" hidden
+      style="max-width:620px;margin:1.5rem auto;text-align:center;">
+      <span class="hero-badge" style="background:var(--success);color:#fff;">Order Confirmed</span>
+      <h2 style="margin:0.5rem 0;">Thank you! Your order has been placed.</h2>
+      <p id="pay-success-sub" style="color:var(--ink-muted);"></p>
+      <div id="pay-receipt-box" class="demo-box" style="text-align:left;margin-bottom:1.25rem;"></div>
+      <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+        <a href="products.html" class="btn btn-yellow">Continue Shopping</a>
+        <a href="index.html" class="btn">Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="nm-footer-host"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/payment.js"></script>
+</body>
+
+</html>

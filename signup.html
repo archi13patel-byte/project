@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — NovaMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="nm-header-host"></div>
+
+  <main class="container">
+    <section class="auth-wrap">
+      <h1>Create account</h1>
+      <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--ink-muted);">
+        Join NovaMart for faster checkout, saved delivery locations, and order tracking.
+      </p>
+
+      <div id="signup-error" class="alert alert-error" hidden></div>
+
+      <form id="signup-form" class="form-stack">
+        <label class="field">
+          <span>Your Name</span>
+          <input type="text" id="signup-name" required placeholder="First and last name" />
+        </label>
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" id="signup-email" required placeholder="you@example.com" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="signup-password" required minlength="6" placeholder="At least 6 characters" />
+        </label>
+        <label class="field">
+          <span>Re-enter Password</span>
+          <input type="password" id="signup-confirm" required minlength="6" placeholder="Confirm password" />
+        </label>
+        <button type="submit" class="btn btn-yellow btn-full">Create your NovaMart account</button>
+      </form>
+
+      <p style="margin:1.25rem 0 0;font-size:0.86rem;text-align:center;">
+        Already have an account? <a href="login.html" class="quad-link">Sign in</a>
+      </p>
+    </section>
+  </main>
+
+  <div id="nm-footer-host"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+
+</html>

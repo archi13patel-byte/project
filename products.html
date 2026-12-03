@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — NovaMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="nm-header-host"></div>
+
+  <main class="container">
+    <div class="catalog-layout">
+      <!-- Left Sidebar Filters (Amazon style) -->
+      <aside class="filter-sidebar" aria-label="Product filters">
+        <div class="filter-group">
+          <h3>Department</h3>
+          <div class="filter-list" id="cat-filter-list">
+            <button type="button" class="filter-chip is-active" data-cat="all">All Departments</button>
+            <button type="button" class="filter-chip" data-cat="Electronics">Electronics</button>
+            <button type="button" class="filter-chip" data-cat="Computers">Computers</button>
+            <button type="button" class="filter-chip" data-cat="Home & Kitchen">Home &amp; Kitchen</button>
+            <button type="button" class="filter-chip" data-cat="Fashion & Ethnic">Fashion &amp; Ethnic</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Max Price: <span id="max-price-label">&#8377;60,000</span></h3>
+          <input type="range" id="max-price-range" min="500" max="60000" step="500" value="60000" style="width:100%;" />
+        </div>
+
+        <div class="filter-group">
+          <h3>Customer Review</h3>
+          <div class="filter-list" id="rating-filter-list">
+            <button type="button" class="filter-chip is-active" data-rating="0">All Ratings</button>
+            <button type="button" class="filter-chip" data-rating="4.7">&#9733;&#9733;&#9733;&#9733;&#9734; 4.7 &amp;
+              Up</button>
+            <button type="button" class="filter-chip" data-rating="4.8">&#9733;&#9733;&#9733;&#9733;&#9733; 4.8 &amp;
+              Up</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-sm btn-full" id="reset-catalog-btn">Clear Filters</button>
+      </aside>
+
+      <!-- Main Results -->
+      <section>
+        <div class="catalog-topbar">
+          <div>
+            <strong id="catalog-count-label">Showing products</strong>
+            <span id="active-query-label" style="color:var(--link);font-size:0.86rem;margin-left:0.5rem;"></span>
+          </div>
+          <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.86rem;">
+            <span>Sort by:</span>
+            <select id="catalog-sort" style="padding:0.35rem 0.6rem;border:1px solid var(--border);border-radius:4px;">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Avg. Customer Review</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="product-grid" id="catalog-grid"></div>
+        <div class="panel" id="catalog-empty" hidden style="text-align:center;padding:2.5rem;">
+          <h3>No matching products found</h3>
+          <p style="color:var(--ink-muted);">Try adjusting your search keywords or sidebar filters.</p>
+          <button type="button" class="btn btn-yellow" id="empty-reset-btn">Reset Filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="nm-footer-host"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/products.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — NovaMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="nm-header-host"></div>
+
+  <main class="container page-wrap">
+    <h1 class="page-title">Customer Service &amp; Contact</h1>
+
+    <div class="two-col-layout">
+      <section class="panel">
+        <h2 style="margin-top:0;">Send us a message</h2>
+        <div id="contact-alert" class="alert alert-success" hidden></div>
+
+        <form id="contact-form" class="form-stack">
+          <label class="field">
+            <span>Your Name</span>
+            <input type="text" id="contact-name" required placeholder="Aarav Patel" />
+          </label>
+          <label class="field">
+            <span>Email Address</span>
+            <input type="email" id="contact-email" required placeholder="you@example.in" />
+          </label>
+          <label class="field">
+            <span>Topic</span>
+            <select id="contact-topic">
+              <option value="Order Tracking">Order Tracking &amp; Delivery</option>
+              <option value="Returns">Returns &amp; Refunds</option>
+              <option value="Product Question">Product Question</option>
+              <option value="Business Inquiry">Business / Seller Inquiry</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Message</span>
+            <textarea id="contact-message" rows="4" required placeholder="How can our team help?"></textarea>
+          </label>
+          <button type="submit" class="btn btn-yellow">Submit Support Ticket</button>
+        </form>
+      </section>
+
+      <aside class="panel">
+        <h3 style="margin-top:0;">India Support Channels</h3>
+        <p style="font-size:0.9rem;color:var(--ink-muted);">
+          <strong>Email:</strong> support@novamart.in<br />
+          <strong>Toll-Free (India):</strong> 1800-120-4590<br />
+          <strong>Hours:</strong> Mon–Sun, 8:00 AM – 10:00 PM IST
+        </p>
+        <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0;" />
+        <h3>Indian Fulfillment Hubs</h3>
+        <ul style="padding-left:1.1rem;margin:0;color:var(--ink-muted);font-size:0.88rem;display:grid;gap:0.4rem;">
+          <li>Mumbai — Bhiwandi Logistics Park (400001)</li>
+          <li>Bengaluru — Peenya Fulfillment Ctr (560001)</li>
+          <li>Delhi NCR — Gurugram Express Hub (110001)</li>
+          <li>Hyderabad — Shamshabad Warehouse (500001)</li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- Google Map Section -->
+    <section class="panel" style="margin-top:1.25rem;">
+      <div class="section-header" style="margin-bottom:0.75rem;">
+        <div>
+          <h2 style="margin:0;">Find Us on Google Maps (India Hubs)</h2>
+          <p id="map-hub-address" style="margin:0.25rem 0 0;font-size:0.86rem;color:var(--ink-muted);">
+            NovaMart India HQ — Bandra Kurla Complex, Mumbai, Maharashtra 400001
+          </p>
+        </div>
+        <a id="map-external-link" href="https://www.google.com/maps/search/?api=1&query=Bandra+Kurla+Complex+Mumbai+400001+India" target="_blank" rel="noopener" class="btn btn-sm btn-yellow">
+          Open in Google Maps &rarr;
+        </a>
+      </div>
+
+      <div class="hub-tabs" id="hub-map-tabs">
+        <button type="button" class="btn btn-sm hub-tab is-active" data-hub-query="Bandra Kurla Complex, Mumbai, Maharashtra 400001, India" data-hub-label="NovaMart India HQ — Bandra Kurla Complex, Mumbai, Maharashtra 400001">Mumbai (HQ)</button>
+        <button type="button" class="btn btn-sm hub-tab" data-hub-query="Peenya Industrial Area, Bengaluru, Karnataka 560001, India" data-hub-label="Bengaluru Hub — Peenya Logistics Center, Bengaluru, Karnataka 560001">Bengaluru Hub</button>
+        <button type="button" class="btn btn-sm hub-tab" data-hub-query="Connaught Place, New Delhi, Delhi 110001, India" data-hub-label="Delhi NCR Hub — Connaught Place &amp; Gurugram Express, New Delhi 110001">Delhi NCR Hub</button>
+        <button type="button" class="btn btn-sm hub-tab" data-hub-query="Shamshabad, Hyderabad, Telangana 500001, India" data-hub-label="Hyderabad Hub — Shamshabad Fulfillment Park, Telangana 500001">Hyderabad Hub</button>
+      </div>
+
+      <div class="map-frame-wrap">
+        <iframe
+          id="google-map-iframe"
+          title="NovaMart India Hubs Google Map"
+          src="https://maps.google.com/maps?q=Bandra%20Kurla%20Complex%2C%20Mumbai%2C%20Maharashtra%20400001%2C%20India&z=12&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div id="nm-footer-host"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+
+</html>

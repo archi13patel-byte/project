@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — NovaMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="nm-header-host"></div>
+
+  <main class="container">
+    <section class="auth-wrap">
+      <h1>Customer Sign in</h1>
+      <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--ink-muted);">
+        Sign in to your NovaMart.in customer account for faster checkout.
+      </p>
+
+      <div id="login-error" class="alert alert-error" hidden></div>
+
+      <form id="login-form" class="form-stack">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="login-email" required placeholder="you@example.in" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="login-password" required placeholder="Enter password" />
+        </label>
+        <button type="submit" class="btn btn-yellow btn-full">Sign In</button>
+      </form>
+
+      <div class="demo-box">
+        <strong>Demo Customer Account:</strong>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
+          <button type="button" class="btn btn-sm" id="fill-customer-btn">Fill Customer</button>
+        </div>
+        <p style="margin:0.5rem 0 0;color:var(--ink-muted);font-size:0.78rem;">
+          Customer: <code>aarav@novamart.in</code> / <code>User@123</code><br />
+          Store Admin? Access <a href="admin.html" class="quad-link">Admin Panel</a> with Admin ID &amp; Password.
+        </p>
+      </div>
+
+      <p style="margin:1.25rem 0 0;font-size:0.86rem;text-align:center;">
+        New to NovaMart? <a href="signup.html" class="quad-link">Create your account</a>
+      </p>
+    </section>
+  </main>
+
+  <div id="nm-footer-host"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+
+</html>
